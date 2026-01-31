@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - StudentGrocery</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        .login-box {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 8px;
+            background: white;
+            padding: 30px 20px; /* Increased padding */
+            box-shadow: 0px 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .fb-input {
+            height: 50px;
+            font-size: 15px;
+        }
+
+        /* Gradient Login Button */
+        .fb-login-btn {
+            height: 45px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            /* Note: Consider unifying this color with the green on the Sign Up page */
+            background: linear-gradient(to right, #667eea, #764ba2); 
+            color: white;
+            transition: opacity 0.2s ease;
+        }
+        .fb-login-btn:hover {
+            opacity: 0.9;
+        }
+
+        .fb-create-btn {
+            height: 45px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+    </style>
+
+</head>
+<body class="bg-light">
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+
+    <div class="login-box">
+        
+        <form action="/login" method="POST"> 
+
+            <input type="text" name="username" class="form-control fb-input mb-3" 
+                   placeholder="Email address or phone number" required>
+
+            <input type="password" name="password" class="form-control fb-input mb-3" 
+                   placeholder="Password" required>
+            
+            <button type="submit" class="w-100 fb-login-btn mb-3">Log in</button>
+
+        </form>
+
+        <div class="text-center mb-3">
+            <a href="/forgot-password" class="text-decoration-none">Forgotten password?</a>
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-center">
+            <a href="/signup" class="btn btn-success fb-create-btn px-4">Create new account</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

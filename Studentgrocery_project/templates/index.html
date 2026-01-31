@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StudentGrocery 🛒</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <style>
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to right, #7db221, #b434db);;
+      color: white;
+      padding: 60px 20px;
+      border-radius: 12px;
+    }
+
+    /* Product Card */
+    .product-card .card {
+      border: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+    }
+    .product-card img {
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px 10px 0 0;
+    }
+
+    /* Add to Cart Button */
+    .btn-cart {
+      background: #28a745;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn-cart:hover {
+      background: #218838;
+    }
+
+    /* Category Tag */
+    .category-tag {
+      display: inline-block;
+      background: #f8f9fa;
+      color: #555;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+{% include "header.html" %} 
+
+<!-- Hero Section -->
+<div class="container mt-4">
+  <div class="hero text-center">
+    <h1 class="fw-bold">Welcome to StudentGrocery</h1>
+    <p class="lead">Fresh groceries at your fingertips 🍎🥛🍞</p>
+
+    <!-- Input aur fake placeholder wrapper -->
+    <div class="position-relative w-50 mx-auto">
+      <!-- Actual search box (placeholder blank rakha) -->
+      <input type="text" id="search" class="form-control shadow-sm" placeholder="">
+
+      <!-- Fake placeholder text (search for + product) -->
+      <span id="fake-placeholder" 
+            class="position-absolute top-50 start-0 ms-3 text-muted"
+            style="transform: translateY(-50%);
+                   pointer-events: none;
+                   font-size: 16px;">
+        Search for <span style="color:red; font-weight:bold;" id="product-name"></span>
+      </span>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    const searchInput = document.getElementById("search");
+    const fakePlaceholder = document.getElementById("fake-placeholder");
+    const productName = document.getElementById("product-name");
+
+    // 🟢 Products list manually likhe
+    const products = [
+      "Rice",
+      "Wheat Flour",
+      "Milk",
+      "Bread",
+      "Apple",
+      "Banana",
+      "Tomato",
+      "Potato",
+      "Sugar",
+      "Tea Pack"
+    ];
+
+    let productIndex = 0;
+
+    function changeProduct() {
+      // Sirf jab input empty ho tabhi dikhao
+      if(searchInput.value === ""){
+        productName.textContent = products[productIndex];
+        productIndex = (productIndex + 1) % products.length;
+      }
+    }
+
+    // Har 2 sec me product change hoga
+    setInterval(changeProduct, 2000);
+
+    // Start me ek product dikhao
+    changeProduct();
+
+    // Agar user type kare to fake placeholder hide karo
+    searchInput.addEventListener("input", function(){
+      fakePlaceholder.style.display = this.value ? "none" : "block";
+    });
+  });
+</script>
+
+
+
+<!-- Category Tabs -->
+<div class="container mt-5">
+  <h3 class="mb-4 fw-bold">Shop by Category</h3>
+  <ul class="nav nav-pills justify-content-center mb-4" id="categoryTabs">
+    <li class="nav-item"><a class="nav-link active" data-category="all" href="#">All</a></li>
+    <li class="nav-item"><a class="nav-link" data-category="Grains" href="#">Grains</a></li>
+    <li class="nav-item"><a class="nav-link" data-category="Oils & Ghee" href="#">Oils & Ghee</a></li>
+    <li class="nav-item"><a class="nav-link" data-category="Dairy" href="#">Dairy</a></li>
+    <li class="nav-item"><a class="nav-link" data-category="Bakery" href="#">Bakery</a></li>
+    <li class="nav-item"><a class="nav-link" data-category="Fruits" href="#">Fruits</a></li>
+    <li class="nav-item"><a class="nav-link" data-category="Vegetables" href="#">Vegetables</a></li>
+    <li class="nav-item"><a class="nav-link" data-category="Essentials" href="#">Essentials</a></li>
+    <li class="nav-item"><a class="nav-link" data-category="Beverages" href="#">Beverages</a></li>
+  </ul>
+
+  <!-- Product Grid -->
+  <div class="row" id="product-list">
+    {% for item in items %}
+    <div class="col-md-3 mb-4 product-card" data-name="{{ item['name'] }}" data-category="{{ item['category'] }}">
+      <div class="card h-100 shadow-sm">
+        <img src="{{ url_for('static', filename='images/' + item['image']) }}" class="card-img-top" alt="{{ item['name'] }}">
+        <div class="card-body text-center">
+          <span class="category-tag">{{ item['category'] }}</span>
+          <h5 class="card-title mt-2">{{ item['name'] }}</h5>
+          <p class="fw-bold text-success fs-5">₹{{ item['price'] }}</p>
+          <a href="{{ url_for('add_to_cart', item_id=item['id']) }}" class="btn btn-cart w-100">+ Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+<!-- Why Choose Us Section -->
+<div class="container mt-5 mb-5">
+  <h3 class="mb-4 fw-bold text-center">Why Choose Us?</h3>
+  <div class="row text-center">
+    <div class="col-md-3 mb-4">
+      <div class="box p-4 border rounded shadow-sm h-100">
+        <img src="https://cdn-icons-png.flaticon.com/512/3082/3082031.png" width="50" class="mb-3">
+        <h6 class="fw-bold">Fresh Products</h6>
+        <p class="small text-muted">Daily fresh fruits, vegetables and essentials.</p>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="box p-4 border rounded shadow-sm h-100">
+        <img src="https://cdn-icons-png.flaticon.com/512/2910/2910768.png" width="50" class="mb-3">
+        <h6 class="fw-bold">Free Delivery</h6>
+        <p class="small text-muted">No extra charges, free delivery on all orders.</p>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="box p-4 border rounded shadow-sm h-100">
+        <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" width="50" class="mb-3">
+        <h6 class="fw-bold">Cash on Delivery</h6>
+        <p class="small text-muted">Pay only when your order arrives at your door.</p>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="box p-4 border rounded shadow-sm h-100">
+        <img src="https://cdn-icons-png.flaticon.com/512/942/942751.png" width="50" class="mb-3">
+        <h6 class="fw-bold">Student Discounts</h6>
+        <p class="small text-muted">Exclusive discounts crafted for students.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .box { transition: 0.3s; cursor: pointer; }
+  .box:hover { transform: scale(1.05); box-shadow: 0 6px 18px rgba(0,0,0,0.2); }
+</style>
+
+<!-- Footer -->
+<footer class="bg-dark text-light pt-2 pb-1 border-top mt-3">
+  <div class="container text-center"><br>
+    <!-- 🟢 Top Heading -->
+    <h5 class="fw-bold">Shop Unlimited on <span class="text-danger">StudentGrocery</span></h5>
+    <p>Cash on delivery | Free Delivery</p><br>
+
+    <!-- 🟢 Footer Links Grid -->
+    <div class="row text-start">
+      <!-- 🔹 Company -->
+      <div class="col-md-3 col-6 mb-2">
+        <h6 class="fw-bold text-primary">Company</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">About</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Blog</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Become a Seller</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Become a Partner</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Delete Account</a></li>
+        </ul>
+      </div>
+
+      <!-- 🔹 Legal -->
+      <div class="col-md-3 col-6 mb-2">
+        <h6 class="fw-bold text-primary">Legal</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Return Policy</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Shipping Policy</a></li>
+          <li><a href="#" class="text-white text-decoration-none">FAQ</a></li>
+          <li><a href="#" class="text-white text-decoration-none">T&amp;C</a></li>
+        </ul>
+      </div>
+
+      <!-- 🔹 Our Businesses -->
+      <div class="col-md-3 col-6 mb-2">
+        <h6 class="fw-bold text-primary">Our Businesses</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">ShipPrime</a></li>
+          <li><a href="#" class="text-white text-decoration-none">DropshipIndia</a></li>
+        </ul>
+      </div>
+
+      <!-- 🔹 Contact Us -->
+      <div class="col-md-3 col-6 mb-2">
+        <h6 class="fw-bold text-primary">Contact us</h6>
+        <p class="mb-1"><strong>Email:</strong> support@StudentGrocery.in</p>
+        <p class="mb-1">
+          Near Bhusa Mandi<br>
+          SMS College Road,
+          Varanasi, Uttar Pradesh
+          Pin: 221108 <br>
+          Phone: +91-620300000
+        </p>
+        <!-- Social Links -->
+        <div>
+          <a href="#" class="me-2"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="20"></a>
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" width="20"></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🟢 Bottom -->
+    <div class="text-center mt-3 small">
+      &copy; 2025 StudentGrocery | All rights reserved
+    </div>
+  </div>
+</footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  // Search filter
+  $("#search").on("keyup", function() {
+    var value = $(this).val().toLowerCase();
+    $("#product-list .product-card").filter(function() {
+      $(this).toggle($(this).attr("data-name").toLowerCase().indexOf(value) > -1);
+    });
+  });
+
+  // Category filter
+  $("#categoryTabs .nav-link").click(function(e) {
+    e.preventDefault();
+    var category = $(this).data("category");
+
+    $("#categoryTabs .nav-link").removeClass("active");
+    $(this).addClass("active");
+
+    $("#product-list .product-card").each(function() {
+      if (category === "all" || $(this).data("category") === category) {
+        $(this).show();
+      } else {
+        $(this).hide();
+      }
+    });
+  });
+</script>
+</body>
+</html>

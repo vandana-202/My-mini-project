@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account - StudentGrocery</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  
+  <style>
+    .signup-box {
+      max-width: 500px;
+      width: 100%;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .signup-title {
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .sub-title {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    /* ************************************************** */
+    /* *** SIGN UP BUTTON UPDATED WITH GRADIENT COLOR *** */
+    /* ************************************************** */
+    .signup-btn {
+      background: linear-gradient(to right, #667eea, #764ba2); /* ग्रेडिएंट जोड़ा गया */
+      color: white; /* टेक्स्ट रंग सफेद किया गया */
+      border: none;
+      font-size: 18px;
+      height: 45px;
+      font-weight: 600;
+      transition: opacity 0.3s ease;
+    }
+    .signup-btn:hover {
+        opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  
+  <div class="signup-box">
+
+    <p class="signup-title">Create a new account</p>
+    <p class="sub-title">It's quick and easy</p>
+
+    <form action="/signup" method="POST">
+
+      <div class="row mb-3">
+        <div class="col">
+          <input type="text" class="form-control" name="fname" placeholder="First name" required>
+        </div>
+        <div class="col">
+          <input type="text" class="form-control" name="lname" placeholder="Surname" required>
+        </div>
+      </div>
+
+      <label class="form-label">Date of birth</label>
+      <div class="row mb-3">
+        <div class="col">
+          <select name="day" class="form-select" required>
+            <option value="">Day</option>
+            {% for d in range(1,32) %}
+            <option>{{ d }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col">
+          <select name="month" class="form-select" required>
+            <option value="">Month</option>
+            <option>Jan</option><option>Feb</option><option>Mar</option>
+            <option>Apr</option><option>May</option><option>Jun</option>
+            <option>Jul</option><option>Aug</option><option>Sep</option>
+            <option>Oct</option><option>Nov</option><option>Dec</option>
+          </select>
+        </div>
+
+        <div class="col">
+          <select name="year" class="form-select" required>
+            <option value="">Year</option>
+            {% for y in range(1960, 2026) %}
+            <option>{{ y }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <label class="form-label">Gender</label>
+      <div class="d-flex gap-3 mb-3">
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="gender" value="Female" required>
+          <label class="form-check-label">Female</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="gender" value="Male">
+          <label class="form-check-label">Male</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="gender" value="Custom">
+          <label class="form-check-label">Custom</label>
+        </div>
+      </div>
+
+      <input type="text" name="contact" class="form-control mb-3"
+            placeholder="Mobile number or email address" required>
+
+      <input type="password" name="password" class="form-control mb-3"
+            placeholder="New password" required>
+
+      <button type="submit" class="btn signup-btn w-100 mb-3">Sign Up</button>
+
+    </form>
+
+    <p class="text-center">
+      <a href="/login" class="text-decoration-none">Already have an account?</a>
+    </p>
+
+  </div>
+
+</div>
+
+</body>
+</html>

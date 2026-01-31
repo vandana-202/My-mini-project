@@ -1,0 +1,51 @@
+<!-- templates/order_confirmation.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            text-align: center;
+            padding: 40px;
+        }
+        .box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: green;
+        }
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <!-- 🟢 Success message -->
+        <h1>🎉 Order Successful!</h1>
+        <p>Thank you <b>{{ name }}</b>, your order has been placed successfully.</p>
+        <p><b>Total Amount:</b> ₹{{ total }}</p>
+
+        <!-- 🔙 Back to Home button -->
+        <a href="{{ url_for('index') }}" class="btn">Continue Shopping</a>
+    </div>
+
+</body>
+</html>

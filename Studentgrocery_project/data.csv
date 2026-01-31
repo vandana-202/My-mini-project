@@ -1,0 +1,35 @@
+id,name,category,price,image
+1,Rice (5kg),Grains,320,rice.jpeg
+2,Wheat Flour (5kg),Grains,280,aata.jpeg
+3,Milk 1L,Dairy,55,milk.jpeg
+4,Bread (400g),Bakery,45,bread.jpeg
+5,Apple (1kg),Fruits,160,apple.jpeg
+6,Banana (1 dozen),Fruits,60,banana.jpeg
+7,Tomato (1kg),Vegetables,40,tomato.jpeg
+8,Potato (1kg),Vegetables,30,potato.jpeg
+9,Sugar (1kg),Essentials,45,sugar.jpeg
+10,Tea Pack (500g),Essentials,210,tea.jpeg
+11,Kachi ghani (1 ltr),Oils & Ghee,199,kachighani.jpeg
+12,Refined soyabean (1 ltr),Oils & Ghee,159,refined oil.jpg
+13,Coca & Cola(500ml),Beverages,30,coke.jpg
+14,Sprite (2 ltr),Beverages,85,sprite.jpg
+15,Cumin(Jeera 200g),Essentials,69,jeera.jpg
+16,LadyFingers(Bhindi 1kg),Vegetables,40,ladyFinger.jpeg
+17,Onion(1kg),Vegetables,60,onion.jpeg
+18,Oranges(1kg),Fruits,80,orange.jpg
+19,Grapes(1kg),Fruits,120,grapes.jpg
+20,lichi Juice,Beverages,10,lichijuice.jpg
+21,Pulpy Orange juice(400ml),Beverages,50,orangejuice.jpg
+22,Bisleri Water Bottle(1ltr),Beverages,40,bisleri.jpg
+23,Vedika Water Bottle(1ltr),Beverages,80,vedicawater.jpg
+24,Chocolate Cake ,Bakery,250,cakes.jpg
+25,Pastry (1 Psc.),Bakery, 30 ,pastry.jpg
+26,Lassi(200ml),Dairy,40,lassi.jpg
+27,Amul Lassi(80ml),Dairy,15,lassiAmul.jpg
+28,Dahi(450ml),Dairy,50,dahi.jpg
+29,chhach(100ml),Dairy,20,chhachh.jpg
+30,Arahar(toor 1kg),Grains,180,AraharDal.jpg
+31,Masoor Dal(1kg),Grains,120,masoordal.jpg
+
+
+
